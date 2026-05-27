@@ -9,14 +9,14 @@ import java.util.List;
 @RestController
 @RequestMapping ("/api/v1/coffees")
 public class CoffeeRestController {
-    private final List<Coffee> coffeeList;
+    private final CoffeeRepository coffeeRepository;
 
-    public CoffeeRestController(List<Coffee> coffeeList) {
-        this.coffeeList = coffeeList;
+    public CoffeeRestController(CoffeeRepository coffeeRepository) {
+        this.coffeeRepository = coffeeRepository;
     }
 
     @GetMapping
     public List<Coffee> getAllCoffees() {
-        return coffeeList;
+        return coffeeRepository.getAllCoffees();
     }
 }
